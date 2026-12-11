@@ -18,11 +18,16 @@ python -m http.server 8000      # index.html 을 더블클릭하면 안 됩니�
 2. vercel.com → Add New → Project → Import → Application Preset: Other → Deploy
 3. Settings → Environment Variables
      GEMINI_API_KEY = (aistudio.google.com 에서 받은 키)
-     GEMINI_MODEL   = (선택. 비우면 api/classify.py 의 기본값)
+     GEMINI_MODEL   = (선택. 비우면 api/classify.py 의 기본값. 화면 «AI 모델» 드롭다운에서 고르면 이 값보다 우선)
    → 저장하고 다시 배포
 ```
 
 **키가 없으면 AI만 빠지고 나머지는 그대로 돕니다.**
+
+**모델 바꾸기** — 화면 맨 위 «AI 모델» 드롭다운에서 고릅니다(재배포 불필요, 브라우저가 기억). «서버 기본값»은 `GEMINI_MODEL` → 코드 기본값 순입니다.
+목록은 `app.js` 의 `MODELS` 이고, 모델 이름은 자주 바뀌니 공식 가격표(aistudio.google.com/docs/pricing)에서 다시 확인합니다.
+목록 순서는 한도 순서가 **아닙니다** — 하루 요청 수는 AI Studio 에 로그인해야 보입니다.
+채점은 10건씩(`BATCH`) 보내고, 시간이 넘으면(`timeout`) 그 묶음만 한 번 더 시도합니다.
 
 ## 파일
 
